@@ -1,0 +1,112 @@
+# zkvm-inference claim card (STANDARD.md §4.4), draft: not reviewed by its publisher, so reviewed_by is
+# empty. Every quoted value copies darshankabariya/zkvm-inference at the pinned commit (AGENTS.md rule 9),
+# read on 2026-12-28; each quote was found in its file by program, which gave its line numbers. The
+# configuration is the one the adapter runs: build B, one SP1 compressed proof a request.
+schema: claim/1
+system: zkvm-inference
+configuration: build-b-compressed
+card_version: 1
+upstream:
+  repo: darshankabariya/zkvm-inference
+  commit: cc176ff8f9d024508f1849c0fd0a8cddcad2a100
+claim_class: greedy-continuation/exact-match/committed-weights
+relation: '"A proof states that the integer model whose weights file has the root `R`, given this prompt,
+  gives this greedy reply, computed as the model''s description says." "Its public values are the claim,
+  which names the model by `R` and holds the prompt and the reply, then `C`, 32 bytes of the tensor proof,
+  then the SHA-256 of the model''s description".'
+relation_formal: not stated
+security:
+  notion:
+    kind: soundness
+    verifier: '`tensor-model-verify`: "`VERIFIED` means that SP1''s verifier accepts the proof for the
+      recorded guest program and that the public values are the claim."'
+  level: '"a classical prover that makes at most Q calls to the hash functions is accepted while the statement''s
+    relations or lookups do not hold for the claim, `R` and `C` with probability at most Q x 2^-100.25
+    + Q^2 x 2^-247.9 + e_SP1, where e_SP1 is SP1''s part as SP1 6.10.0''s code states it, Q x 2^-100 for
+    its queries (with it, Q x 2^-99.12) and no figure for its other rounds: conjectured"'
+  model:
+    assumption: '"Two hash functions, taken as ideal: SHA-256 as a random oracle, and the permutation
+      of Poseidon2 over KoalaBear, as SP1 6.10.0 computes it, as a random permutation." "Reed-Solomon
+      codes: the proximity properties of Reed-Solomon codes in the unique-decoding regime, on which the
+      openings of the tensor proof and those of SP1''s proof rely."'
+    adversary: classical
+  setup: transparent
+zero_knowledge:
+  claimed: false
+  hidden: nothing stated as hidden
+  not_hidden: '"Anything hidden. The verifier never sees the weights, but the proof is not built to hide
+    them."'
+  status: not_stated
+assumptions:
+- '"Two hash functions, taken as ideal: SHA-256 as a random oracle, and the permutation of Poseidon2 over
+  KoalaBear, as SP1 6.10.0 computes it, as a random permutation."'
+- '"Reed-Solomon codes: the proximity properties of Reed-Solomon codes in the unique-decoding regime,
+  on which the openings of the tensor proof and those of SP1''s proof rely."'
+- '"The weights file: that the file behind `R` is a valid weights file."'
+- '"The verifiers'' code: SP1 6.10.0''s verifier, and this repository''s verifier and guest program, as
+  written. This repository''s code has not been audited; SP1''s audits were not examined here."'
+- '"The reader''s own comparisons: that the claim''s `R`, prompt and reply are the ones the reader expects,
+  and that the model''s description, by its SHA-256, is that of the model the reader expects (review F1)."'
+coverage:
+  phase: both
+  unit: request
+  tokens_covered: 'the prompt and every reply token of one request: the claim "holds the prompt and the
+    reply", and "gives this greedy reply"'
+  operations: '"every value of the model''s forward pass"; "a program inside SP1 6.10.0 ... verifies that
+    tensor proof; and SP1 proves the program''s run"'
+  policy:
+    kind: exact_match
+    detail: '"Sampled replies. Only greedy replies are proved, one request to a proof."'
+binding:
+  statement: '"Its public values are the claim, which names the model by `R` and holds the prompt and
+    the reply, then `C`, 32 bytes of the tensor proof, then the SHA-256 of the model''s description"'
+residual:
+- '"No security claim is made for this code."'
+- '"That the served model gave the reply. The integer model is proved; a provider serves the float model."'
+- '"Which model the description is. Nothing in the proof ties the description to `R`."'
+- '"Build B''s stated soundness level is this conjectured bound: its basis is heuristic, and no written
+  argument yet covers its protocol as composed (D-029)."'
+quality_gap:
+- metric: how often the integer GPT-2 124M picks the float model's top token, over the positions of 20
+    short prompts
+  value: 98.13 %
+  source: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/INTEGRATION.md#L50-L51
+precision:
+  scope: part
+  computed:
+    format: int8-matrices-int32-row-scales
+    shape:
+      layers: 12
+      d_model: 768
+      d_mlp: 3072
+      vocab: 50257
+    shape_source: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/descriptions/gpt2-124m.txt
+  quote: The embedding reads the same int8 matrix as the output head (GPT-2 ties the two).
+  source: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/specs/SPEC-0003-integer-gpt2.md#L115
+availability: research
+sources:
+  relation: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/README.md#L18-L19
+  relation.public_values: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/README.md#L19-L20
+  security.notion: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/README.md#L21-L22
+  security.level: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L38-L41
+  security.model: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L16-L17
+  security.model.codes: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L19-L20
+  security.setup: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L10-L11
+  zero_knowledge: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/README.md#L35
+  assumptions.0: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L16-L17
+  assumptions.1: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L19-L20
+  assumptions.2: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L29
+  assumptions.3: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L27-L28
+  assumptions.4: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L32-L33
+  assumptions: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L16-L17
+  coverage: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/README.md#L18-L19
+  coverage.policy: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/README.md#L36
+  binding: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/README.md#L19-L20
+  residual: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L3
+  residual.0: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L3
+  residual.1: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/README.md#L33
+  residual.2: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/README.md#L31
+  residual.3: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L47-L48
+  availability: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/README.md#L14
+reviewed_by: []
+forbidden_flags: []

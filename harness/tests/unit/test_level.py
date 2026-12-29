@@ -63,6 +63,7 @@ def test_l1_file_validates_and_checks() -> None:
     assert level.rung("llama-3.1-8b").workloads == {"sash": "l1-l31-8b-p512-o512"}
     assert level.rung("gpt-2").workloads == {
         "deepprove": "l1-gpt2-p512-o512",
+        "zkvm-inference": "l1-gpt2-p512-o512",
     }
     # §3.1: 137,022,720 safetensors elements less the 12 causal-mask buffers of 1x1x1024x1024
     assert level.rung("gpt-2").parameters_total == 124_439_808

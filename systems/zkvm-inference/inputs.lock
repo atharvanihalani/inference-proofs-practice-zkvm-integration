@@ -1,0 +1,19 @@
+# B2 (STANDARD.md §11.1): every external input the fetch stage downloads, one per line:
+# <name>	<url>	sha256:<hex>
+# The upstream source at the pin: the digest is of `git archive --format=tar HEAD`, which the fetch
+# stage recomputes after checking `git rev-parse HEAD` (INV-ADAPTER-2); computed by us on 2026-12-28.
+# Rust 1.99.0 is the version of upstream's scripts/m5-gpu-setup.sh, as the standalone tarball with
+# the checksum static.rust-lang.org publishes beside it; rustup, protoc and SP1's GPU server carry the
+# checksums that script and scripts/install-protoc.sh hold them to. cargo-prove and Succinct's Rust
+# toolchain, which SP1 6.10.0's `sp1up` installs, carry the digests GitHub states for the release
+# assets. The two wheels are those of upstream's convert/uv.lock for Python 3.12. All read on
+# 2026-12-28. Cargo crates come through upstream's Cargo.lock files.
+zkvm-inference	https://github.com/darshankabariya/zkvm-inference.git#cc176ff8f9d024508f1849c0fd0a8cddcad2a100	sha256:c40ea7a73c2679f5a46ade29df537f1385c51f6c65ce086cd8878d3476e29c4a
+rust-1.99.0	https://static.rust-lang.org/dist/rust-1.99.0-x86_64-unknown-linux-gnu.tar.xz	sha256:891c6366d7100feda0bca4c03ce63f3c9ac827cbebbc283e7433061d42c6a376
+rustup-1.29.0	https://static.rust-lang.org/rustup/archive/1.29.0/x86_64-unknown-linux-gnu/rustup-init	sha256:4acc9acc76d5079515b46346a485974457b5a79893cfb01112423c89aeb5aa10
+protoc-29.4	https://github.com/protocolbuffers/protobuf/releases/download/v29.4/protoc-29.4-linux-x86_64.zip	sha256:3074ee900792fa7bf06ab56bd14af83048016cac08abf2a2ae34aaa571a9c110
+sp1-gpu-server-6.10.0	https://github.com/succinctlabs/sp1/releases/download/v6.10.0/sp1_gpu_server_v6.10.0_x86_64.tar.gz	sha256:20ee4b96fa6e5a2ce8a9da523ee42b75c698658ae1d4366e57b52bdd642f1bdb
+cargo-prove-6.10.0	https://github.com/succinctlabs/sp1/releases/download/v6.10.0/cargo_prove_v6.10.0_linux_amd64.tar.gz	sha256:10394a834a0ab325b3736a74d0b7087274f2c6a66e2b38f96ecf3e9ecdf9e7b5
+succinct-rust-1.96.0	https://github.com/succinctlabs/rust/releases/download/succinct-1.96.0-64bit-v3/rust-toolchain-x86_64-unknown-linux-gnu.tar.gz	sha256:23905647c8ba007bed72e9207ceada06d08023f4dca73c87a122acbe7468ce07
+numpy-2.5.5	https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl	sha256:704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507
+safetensors-0.8.0	https://files.pythonhosted.org/packages/28/50/f203ff3a3ddfe19308efc83c5a3a29ed02bf786732ec35e68bf9162f3365/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl	sha256:fd6f3f93c9a0a7cc2788ee63fb763353d4bd2e89b0751bc78fcf7dda00bea774

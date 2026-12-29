@@ -1,0 +1,5 @@
+# A request: the first 512 tokens of sequence req-0 of /io/work/prompts.tokens.txt as the prompt,
+# and the greedy reply of 512 tokens that the integer model with this commitment
+# writes to them. Made by: tensor model-request (crates/tensor-host).
+commitment 9143b1e2bce40eb7f9b9b18b75967a080bd59d6e7ee972e6bbb3901a8d93500a
+semantics intgpt2-v1

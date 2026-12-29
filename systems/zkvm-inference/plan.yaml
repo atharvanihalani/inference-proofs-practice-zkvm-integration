@@ -1,0 +1,73 @@
+# zkvm-inference's plan (STANDARD.md §10): where each figure and check comes from, and the time limit of
+# every call. null is an entry not known yet: `iproofs plan check --job ID` refuses a paid job while any
+# entry it rests on is null. There is no job here yet: no counted session has run on the image (README.md §Open items).
+schema: "plan/1"
+system: "zkvm-inference"
+kind: "prover"
+standard: "305f0ffee21f74a8b15a02ff3bd403b97b61e0ca"
+identity:
+  upstream: {repository: "https://github.com/darshankabariya/zkvm-inference", commit: "cc176ff8f9d024508f1849c0fd0a8cddcad2a100"}
+  image: null
+  model: "gpt-2"
+  shape: "l1-gpt2-p512-o512"
+# commits on two rented machines (Xeon hosts, 2026-12-28 and 2026-12-29 UTC) gave one integer weights file,
+# the one upstream records, and one R; the converter uses floating point, so this is seen, not shown
+setup_deterministic: null
+voids:
+  image: "a new base digest voids every session; an image rebuilt over the same base keeps them (§11.1)"
+  adapter: "a change to the commit or prove arguments voids the sessions keyed on them; a change to weight_change.py voids C3 and P1"
+  harness: "nothing stored: the harness commit is recorded, never keyed"
+configuration:
+  - choice: "design"
+    offered: "the first design (release v0.1.0), or build B, the current one"
+    taken: "build B: `tensor card-session` and `tensor-model-verify`"
+    why: "upstream calls it the current design"
+    source: "https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/INTEGRATION.md#L20"
+  - choice: "piece size of the lookup arguments"
+    offered: "2^K lookups at most, K given on the command line"
+    taken: "28"
+    why: "the value of upstream's commands for a full request on one card"
+    source: "https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/INTEGRATION.md#L77"
+  - choice: "processor target of the prover's build"
+    offered: "`-C target-cpu=native` on the proving machine, in upstream's GPU script"
+    taken: "`-C target-cpu=x86-64-v3`"
+    why: "the image is built on another machine than the one that proves; AVX2 is on every host of the profile"
+    source: "https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/scripts/m20-gpu.sh#L260"
+profiles: {run: "prover-h200-hosted", verify: "verifier-cpu-hosted", probe: ["prover-h200-hosted"]}
+generation: {how: "marks", phase: null, upstream_line: null}
+figures:
+  "1": {command: "prove, less its phase session_setup", field: "run.json#/events, prove.start to the last proof.released; run.json#/adapter_phases/prove/session_setup", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_board.py::test_a_stub_campaign_reaches_the_board_with_every_figure"}}
+  "2": {command: "prove: `tensor model-request` between /io/marks", field: "run.json marks generation.start, generation.end", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_prove.py::test_every_reply_is_written_before_the_proofs"}}
+  "3": {command: "none: figure 1 less figure 2", field: "board.json row proving_seconds_per_reply", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_board.py::test_a_stub_campaign_reaches_the_board_with_every_figure"}}
+  "4": {command: "none: figure 1 over the baseline, in held GPU-seconds", field: "board.json row total_multiple", evidence: {test: "harness/tests/unit/test_board.py::test_a_complete_passing_row_is_ranked"}}
+  "5": {command: "none: figure 3 over the baseline, in held GPU-seconds", field: "board.json row proving_multiple", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_board.py::test_a_stub_campaign_reaches_the_board_with_every_figure"}}
+  "6": {command: "none: the workload", field: "workloads/l1-gpt2-p512-o512.yaml#/shape/batch_size", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_board.py::test_a_stub_campaign_reaches_the_board_with_every_figure"}}
+  "7": {command: "commit (upstream's converter, then `tensor model-root`), plus prove's phase session_setup", field: "run.json#/steps; run.json#/adapter_phases/prove/session_setup", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_board.py::test_a_stub_campaign_reaches_the_board_with_every_figure"}}
+  "8": {command: "none: figures 7 and 1", field: "board.json row one_time_mark_replies", evidence: {test: "harness/tests/unit/test_further_reply.py::test_the_one_time_mark"}}
+  "9": {command: "ref-serve ladder (rung job)", field: "the rung's baseline", evidence: {run: "2026-12-09-ref-serve-l1-gpt2-p512-o512-serving-h200x1-hosted-1"}}
+  "10": {command: "none: 512 over figure 1", field: "board.json row proved_tokens_per_second", evidence: {test: "harness/tests/unit/test_board.py::test_a_complete_passing_row_is_ranked"}}
+  "11": {command: "ref-serve ladder (rung job)", field: "the rung's served rate", evidence: {run: "2026-12-09-ref-serve-l1-gpt2-p512-o512-serving-h200x1-hosted-1"}}
+  "12": {command: "samplers during prove", field: "run.json#/metrics prove_gpu_util_mean, prove_gpu_memory_peak, prove_cpu_seconds, prove_host_memory_peak_anon; manifest.json#/machine/cpu/model", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_board.py::test_a_stub_campaign_reaches_the_board_with_every_figure"}}
+  "13": {command: "verify (tensor-model-verify), on verifier-cpu-hosted", field: "reverify/reverify.json#/proofs/*/seconds", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_board.py::test_a_stub_campaign_reaches_the_board_with_every_figure"}}
+  "14": {command: "the release watcher", field: "run.json#/metrics/proof_bytes_per_request", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_board.py::test_a_stub_campaign_reaches_the_board_with_every_figure"}}
+  "16": {command: "none beyond the accepted replies", field: "board row top_token, from the rung's top-token scores (iproofs top-token run, a rung job)", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_board.py::test_a_stub_campaign_reaches_the_board_with_every_figure"}}
+  "17": {command: "the six checks", field: "board.json row checks", evidence: {test: "harness/tests/unit/test_board.py::test_a_complete_passing_row_is_ranked"}}
+  "18": {command: "none: properties.yaml at the pin", field: "board.json row glyph", evidence: {test: "harness/tests/unit/test_glyph.py::test_real_properties_files"}}
+  "19": {command: "none: claim.yaml at the pin", field: "claim.yaml#/security", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_board.py::test_a_stub_campaign_reaches_the_board_with_every_figure"}}
+  "20": {command: "none: the publisher's documents at the pin", field: "board.json row proved_precision", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_board.py::test_a_stub_campaign_reaches_the_board_with_every_figure"}}
+checks:
+  RUN: {command: "commit, prove", field: "run.json#/status, #/failure", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_board.py::test_a_stub_campaign_reaches_the_board_with_every_figure"}}
+  MODEL: {command: "perturb, then commit and prove on W'", field: "controls C3, P1", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_verify.py::test_p1_a_proof_made_with_other_weights_is_rejected"}}
+  PROMPT: {command: "verify on a changed prompt", field: "controls C2", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_verify.py::test_c2_a_changed_prompt_token_is_rejected"}}
+  REPLY: {command: "verify on a changed claimed reply (the verifier takes the reply as an input)", field: "controls C1", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_verify.py::test_c1_a_changed_reply_token_is_rejected"}}
+  VERIFY: {command: "verify with no GPU and no model file", field: "reverify/verify-trace", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_verify.py::test_the_honest_proof_is_accepted_without_weights"}}
+  FIDELITY: {command: "none beyond the accepted replies", field: "board row checks.fidelity, from the rung's fidelity run records and top-token scores (§7.3)", evidence: {test: "harness/tests/unit/test_checks.py::test_fidelity_from_the_rung_records"}}
+# No session is stored: the published image has run none that counts. Slowest calls seen on two rented H200 machines,
+# 2026-12-28 and 29: commit 38.9 s, prove 564.5 s for five requests, perturb 40.7 s, verify 0.05 s.
+# Each limit is above 3 times that, a hang guard until the probe times the calls. mutate_reply: the
+# adapter has none; `iproofs plan check` asks a limit for it in a job that runs C1.
+time_limits_s:
+  prover-h200-hosted: {info: 600, setup: 600, commit: 1200, prove: 5400, verify: 600, perturb: 1200}
+  verifier-cpu-hosted: {verify: 600, mutate_reply: 60}
+campaign: {release: "v1.1", in_flight: null, bucket_quota_bytes: null, platform_max_timeout_s: null, round_trip: null, anonymous_pull: null}
+jobs: []

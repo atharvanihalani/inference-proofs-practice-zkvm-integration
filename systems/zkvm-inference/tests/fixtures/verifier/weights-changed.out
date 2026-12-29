@@ -1,0 +1,6 @@
+expected program: build B's guest of a whole request, verifying key hash 0x0010a84d68c8c0610a48cdcc2e4c2a20bf4a1e4bfde1d0303bca4450fbeef3d3, guest file of 1609104 bytes with sha256 cfcd7e44bc340490cee9daffe626df9312637825541123dbccf5200355706052, SP1 6.10.0
+expected claim: version 3 mode 2 root R f226270d7fbc40061f4f4f136706d81886a5304e8f85de3619165a317edc6440 semantics intgpt2-v1 prompt 512 tokens reply 512 tokens; 4162 bytes, sha256 959858b4328e118d44602725cdfdcf0e60e693b32d83628a98d9aba7906c41a4
+expected description: GPT-2 124M's, descriptions/gpt2-124m.txt (built in), sha256 0f71adab7929bf10a3f51a5effdf0f4f54e27629003f5946b3007a0203a0e426
+not compared: the request file names the commitment H 434285c57846b89d8796fa3684ab9c8ef8b6856efc8b769d08e79395c849ef73 (SHA-256 of the weights file), which build B's claim does not hold; that R and H are of one file is checked outside the proof
+proof file: 1276795 bytes, sha256 594b365a9e4964c6f2756d21752885ee054adcfc79fc46a764c27702c1eac216
+REFUSED claim-root: the proof is about another claim: another root R of the weights
