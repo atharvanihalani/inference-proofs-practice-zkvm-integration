@@ -64,7 +64,7 @@ Upstream's recorded runs use 15 CPUs and one card, which `prover-h200-hosted` gi
 
 ## Open items
 
-1. **No image is published.** `system.yaml` holds a digest of zeros, and no session can count before the images workflow builds and publishes one. `base`, `identity` and the plan's jobs follow. The Dockerfile's instructions were run in order, from nothing, on a machine started from its base image (2026-12-29 UTC), without an image build: network access was not cut for the `RUN --network=none` steps beyond `CARGO_NET_OFFLINE`, and the root filesystem was writable.
+1. **No session has run on the published image.** The images workflow built it on 2026-12-29 (UTC) from commit `732e4bf5`, with the network cut for the `RUN --network=none` steps; `system.yaml` pins its digest. `base`, `identity` and the plan's jobs follow its first sessions. The runs so far were on machines where the Dockerfile's instructions had been run by hand, with a writable root filesystem.
 2. The converter uses floating point. `commit` warns if the integer file is not the one upstream records.
 3. The claim card has not been reviewed by the publisher.
 

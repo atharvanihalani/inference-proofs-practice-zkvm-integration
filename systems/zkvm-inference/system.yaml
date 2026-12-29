@@ -7,12 +7,11 @@ upstream:
   repo: "darshankabariya/zkvm-inference"
   url: "https://github.com/darshankabariya/zkvm-inference"
   commit: "cc176ff8f9d024508f1849c0fd0a8cddcad2a100"
-# PLACEHOLDER: no image is built by the images workflow or published yet, and the schema asks for a digest.
-# All zeros names no image, so nothing can be pulled by it (README.md §Open items). `base` and `identity`
-# follow the first published image and its sessions.
+# built by this practice copy's images workflow on 2026-12-29 (UTC) from commit 732e4bf5; no session has run on
+# it yet. `base` and `identity` follow its first sessions (README.md §Open items).
 image:
   repository: "ghcr.io/atharvanihalani/zkvm-inference"
-  digest: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  digest: "sha256:3b8ad1f6ee4a08af0d189a1df8e5d1a46868a74394e3d48a6a985a485c5301e1"
 # the W' model digest `perturb` reaches with the level's model change (§6.2), as `iproofs controls
 # --prepare-perturbed` printed it on a rented H200 machine on 2026-12-29 (UTC)
 w_prime: "sha256:aa828b64280ad9a8d1620c7f3f5b0e035369841f11cc7237d2861c4f0848c85f"
