@@ -64,7 +64,7 @@ Upstream's recorded runs use 15 CPUs and one card, which `prover-h200-hosted` gi
 
 ## Open items
 
-1. **No session has run on the published image.** The images workflow built it on 2026-12-29 (UTC) from commit `732e4bf5`, with the network cut for the `RUN --network=none` steps; `system.yaml` pins its digest. `base`, `identity` and the plan's jobs follow its first sessions. The runs so far were on machines where the Dockerfile's instructions had been run by hand, with a writable root filesystem.
+1. **No counted session.** The images workflow built the image on 2026-12-29 (UTC) from commit `732e4bf5`, with the network cut for the `RUN --network=none` steps; `system.yaml` pins its digest. One development session of slot 1 ran on it that day, hosted on a rented H200 as the image's own user: 5 of 5 proofs accepted by `iproofs reverify`, 18 of 18 tamper trials refused. Under Docker's own limits (no network, read-only root filesystem) nothing has run yet. `base`, `identity` and the plan's jobs follow the counted sessions.
 2. The converter uses floating point. `commit` warns if the integer file is not the one upstream records.
 3. The claim card has not been reviewed by the publisher.
 

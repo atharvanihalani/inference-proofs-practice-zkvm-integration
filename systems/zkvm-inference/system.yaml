@@ -7,8 +7,8 @@ upstream:
   repo: "darshankabariya/zkvm-inference"
   url: "https://github.com/darshankabariya/zkvm-inference"
   commit: "cc176ff8f9d024508f1849c0fd0a8cddcad2a100"
-# built by this practice copy's images workflow on 2026-12-29 (UTC) from commit 732e4bf5; no session has run on
-# it yet. `base` and `identity` follow its first sessions (README.md §Open items).
+# built by this practice copy's images workflow on 2026-12-29 (UTC) from commit 732e4bf5; no counted session
+# has run on it yet. `base` and `identity` follow its first sessions (README.md §Open items).
 image:
   repository: "ghcr.io/atharvanihalani/zkvm-inference"
   digest: "sha256:3b8ad1f6ee4a08af0d189a1df8e5d1a46868a74394e3d48a6a985a485c5301e1"

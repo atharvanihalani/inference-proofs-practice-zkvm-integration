@@ -1,6 +1,6 @@
 # zkvm-inference's plan (STANDARD.md §10): where each figure and check comes from, and the time limit of
 # every call. null is an entry not known yet: `iproofs plan check --job ID` refuses a paid job while any
-# entry it rests on is null. There is no job here yet: no session has run on the image (README.md §Open items).
+# entry it rests on is null. There is no job here yet: no counted session has run on the image (README.md §Open items).
 schema: "plan/1"
 system: "zkvm-inference"
 kind: "prover"
@@ -62,7 +62,7 @@ checks:
   REPLY: {command: "verify on a changed claimed reply (the verifier takes the reply as an input)", field: "controls C1", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_verify.py::test_c1_a_changed_reply_token_is_rejected"}}
   VERIFY: {command: "verify with no GPU and no model file", field: "reverify/verify-trace", evidence: {test: "systems/zkvm-inference/tests/test_zkvm_verify.py::test_the_honest_proof_is_accepted_without_weights"}}
   FIDELITY: {command: "none beyond the accepted replies", field: "board row checks.fidelity, from the rung's fidelity run records and top-token scores (§7.3)", evidence: {test: "harness/tests/unit/test_checks.py::test_fidelity_from_the_rung_records"}}
-# No session is stored: the published image has run none. Slowest calls seen on two rented H200 machines,
+# No session is stored: the published image has run none that counts. Slowest calls seen on two rented H200 machines,
 # 2026-12-28 and 29: commit 38.9 s, prove 564.5 s for five requests, perturb 40.7 s, verify 0.05 s.
 # Each limit is above 3 times that, a hang guard until the probe times the calls. mutate_reply: the
 # adapter has none; `iproofs plan check` asks a limit for it in a job that runs C1.
