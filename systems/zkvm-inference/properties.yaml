@@ -1,0 +1,248 @@
+# Statement facts of zkvm-inference's glyph (STANDARD.md §8.1), copied from its documents at the pin for the
+# configuration the row runs (claim.yaml, `build-b-compressed`). No state is typed. Read on 2026-12-28; not
+# reviewed by its publisher. Each quote was found in its file by program (whitespace collapsed). The bound's
+# terms are whole numbers here, rounded down: the publisher writes 100.25, 247.9 and, for SP1's queries, 100.
+schema: properties/2
+system: zkvm-inference
+configuration: build-b-compressed
+upstream:
+  repo: darshankabariya/zkvm-inference
+  commit: cc176ff8f9d024508f1849c0fd0a8cddcad2a100
+read: '2026-12-28'
+level_statement:
+  sources_read:
+  - README.md
+  - SECURITY.md
+  - INTEGRATION.md
+  - crates/tensor-model-verifier/src/main.rs
+  accept_is_model_reply:
+    value: true
+    quotes:
+    - text: A proof states that the integer model whose weights file has the root `R`, given this prompt,
+        gives this greedy reply, computed as the model's description says.
+      url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/README.md#L18-L19
+    - text: '`VERIFIED` means that SP1''s verifier accepts the proof for the recorded guest program and
+        that the public values are the claim.'
+      url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/README.md#L21-L22
+verifiers:
+  run:
+    value: tensor-model-verify
+    described: the publisher's verifier command
+    quotes:
+    - text: '`tensor-model-verify`: verifies one SP1 proof file of build B against public inputs.'
+      url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/crates/tensor-model-verifier/src/main.rs#L1
+  stated:
+    value: null
+    quotes: []
+notion:
+  quotes:
+  - text: 'Build B''s stated soundness level is this conjectured bound: its basis is heuristic, and no
+      written argument yet covers its protocol as composed (D-029).'
+    url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L47-L48
+number_format:
+  weights:
+    value: integer
+    quotes:
+    - text: The embedding reads the same int8 matrix as the output head (GPT-2 ties the two).
+      url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/specs/SPEC-0003-integer-gpt2.md#L115
+  activations:
+    value: integer
+    quotes:
+    - text: All values are integers and all arithmetic is exact. Nothing is computed in floating point.
+      url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/specs/SPEC-0003-integer-gpt2.md#L43
+petals:
+  unforgeable:
+    sources_read:
+    - README.md
+    - SECURITY.md
+    - research/soundness-bound-build-b.md
+    bound:
+      stated:
+        value: true
+        quotes:
+        - text: 'a classical prover that makes at most Q calls to the hash functions is accepted while
+            the statement''s relations or lookups do not hold for the claim, `R` and `C` with probability
+            at most Q x 2^-100.25 + Q^2 x 2^-247.9 + e_SP1, where e_SP1 is SP1''s part as SP1 6.10.0''s
+            code states it, Q x 2^-100 for its queries (with it, Q x 2^-99.12) and no figure for its other
+            rounds: conjectured'
+          url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L38-L41
+      expression:
+        value: Q x 2^-100.25 + Q^2 x 2^-247.9 + e_SP1
+        quotes:
+        - text: 'a classical prover that makes at most Q calls to the hash functions is accepted while
+            the statement''s relations or lookups do not hold for the claim, `R` and `C` with probability
+            at most Q x 2^-100.25 + Q^2 x 2^-247.9 + e_SP1, where e_SP1 is SP1''s part as SP1 6.10.0''s
+            code states it, Q x 2^-100 for its queries (with it, Q x 2^-99.12) and no figure for its other
+            rounds: conjectured'
+          url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L38-L41
+      terms:
+      - 100
+      - 247
+      - 100
+      q_powers:
+      - 1
+      - 2
+      - 1
+      basis:
+        value: conjectured
+        quotes:
+        - text: 'Build B''s stated soundness level is this conjectured bound: its basis is heuristic,
+            and no written argument yet covers its protocol as composed (D-029).'
+          url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L47-L48
+      unit:
+        value: proof
+        quotes:
+        - text: one proof of one request of 512 + 512 tokens of GPT-2 124M
+          url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L37
+      batch:
+        value: not_said
+        quotes:
+        - text: '**Sampled replies.** Only greedy replies are proved, one request to a proof.'
+          url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/README.md#L36
+        note: no bound is stated for the members of a batch; the row proves one request to a proof
+      adversary:
+        value: any_prover
+        quotes:
+        - text: a classical prover that makes at most Q calls to the hash functions is accepted
+          url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L38
+        note: 'read as: any prover of classical computing power, bounded in its hash calls; "A quantum
+          prover is not treated."'
+      parameters:
+        value: row
+        quotes:
+        - text: For the program recorded at milestone M33 (not M30's, whose proofs milestone M32 made)
+            and one proof of one request of 512 + 512 tokens of GPT-2 124M
+          url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L36-L37
+      conditions_shown:
+        value: false
+        quotes: []
+      program:
+        value: not_stated
+        quotes: []
+  machine_checked:
+    sources_read:
+    - README.md
+    - SECURITY.md
+    formal:
+      reach:
+        value: not_stated
+        quotes: []
+      tool:
+        value: null
+        quotes: []
+      toolchain:
+        value: null
+        quotes: []
+      conclusion:
+        value: not_stated
+        quotes: []
+      theorem: null
+      theorem_url: null
+      trusted_base:
+        value: []
+        quotes: []
+      axioms: []
+      input_code_unverified:
+        value: null
+        quotes: []
+      scope_card:
+        soundness:
+          protocol:
+            value: not_stated
+            quotes: []
+          verifier_run:
+            value: not_stated
+            quotes: []
+          prover_run:
+            value: not_stated
+            quotes: []
+          bound:
+            value: Q x 2^-100.25 + Q^2 x 2^-247.9 + e_SP1
+            quotes:
+            - text: 'a classical prover that makes at most Q calls to the hash functions is accepted while
+                the statement''s relations or lookups do not hold for the claim, `R` and `C` with probability
+                at most Q x 2^-100.25 + Q^2 x 2^-247.9 + e_SP1, where e_SP1 is SP1''s part as SP1 6.10.0''s
+                code states it, Q x 2^-100 for its queries (with it, Q x 2^-99.12) and no figure for its
+                other rounds: conjectured'
+              url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L38-L41
+        zero_knowledge:
+          protocol:
+            value: not_stated
+            quotes: []
+          verifier_run:
+            value: not_stated
+            quotes: []
+          prover_run:
+            value: not_stated
+            quotes: []
+        completeness:
+          protocol:
+            value: not_stated
+            quotes: []
+          verifier_run:
+            value: not_stated
+            quotes: []
+          prover_run:
+            value: not_stated
+            quotes: []
+  weights_hidden:
+    sources_read:
+    - README.md
+    - SECURITY.md
+    hiding:
+      stated:
+        value: false
+        quotes:
+        - text: '**Anything hidden.** The verifier never sees the weights, but the proof is not built
+            to hide them.'
+          url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/README.md#L35
+      verifier_gets_weights:
+        value: false
+        quotes:
+        - text: '**Anything hidden.** The verifier never sees the weights, but the proof is not built
+            to hide them.'
+          url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/README.md#L35
+      proof:
+        value: none
+        quotes: []
+      programs:
+        value: not_stated
+        quotes: []
+      visible_listed:
+        value: false
+        quotes: []
+      visible: []
+  no_trusted_party:
+    sources_read:
+    - SECURITY.md
+    trust:
+      rests_on:
+        value: transparent
+        quotes:
+        - text: '**Build B is transparent: no setup produced a secret, and anyone with a proof file and
+            the verifier can check a proof.**'
+          url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L10-L11
+        - text: '**No trusted setup.** No key or parameter was made by anyone in secret.'
+          url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L21
+      publicly_checkable:
+        value: true
+        quotes:
+        - text: '**Build B is transparent: no setup produced a secret, and anyone with a proof file and
+            the verifier can check a proof.**'
+          url: https://github.com/darshankabariya/zkvm-inference/blob/cc176ff8f9d024508f1849c0fd0a8cddcad2a100/SECURITY.md#L10-L11
+verifier_inputs:
+  program: tensor-model-verify
+  reply: record
+  commit_record:
+  - assumptions.2
+  request:
+  - assumptions.4
+  proof:
+  - coverage.tokens_covered
+  decoding:
+  - coverage.policy.detail
+  unchecked:
+  - residual.2
+  architecture:
+  - residual.2
+  architecture_visible: the model's description, by its SHA-256

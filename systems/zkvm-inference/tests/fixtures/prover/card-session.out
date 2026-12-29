@@ -1,0 +1,8 @@
+RESULT card_sp1_client backend=cuda client_s=0.722
+RESULT card_session_setup backend=cuda requests=5 piece=28 table=card states_a_call=1 load_s=0.052 R_values_s=0.814 commit_R_s=0.618 client_s=0.722 sp1_setup_s=12.173 setup_s=14.952 R_from=saved R=96361072cd714a5d92d06515d21a634db86b13127fc73b3372464f015e687777
+RESULT card_session_request index=0 request=/io/work/request-0.txt tensor_s=44.499 sp1_s=26.307 seconds=70.806 proof=/io/work/session/0.proof claim=/io/work/session/0.claim sp1_proof=/io/work/session/0.sp1
+RESULT card_session_request index=1 request=/io/work/request-1.txt tensor_s=52.292 sp1_s=25.784 seconds=78.076 proof=/io/work/session/1.proof claim=/io/work/session/1.claim sp1_proof=/io/work/session/1.sp1
+RESULT card_session_request index=2 request=/io/work/request-2.txt tensor_s=48.865 sp1_s=24.810 seconds=73.675 proof=/io/work/session/2.proof claim=/io/work/session/2.claim sp1_proof=/io/work/session/2.sp1
+RESULT card_session_request index=3 request=/io/work/request-3.txt tensor_s=48.446 sp1_s=25.289 seconds=73.735 proof=/io/work/session/3.proof claim=/io/work/session/3.claim sp1_proof=/io/work/session/3.sp1
+RESULT card_session_request index=4 request=/io/work/request-4.txt tensor_s=47.122 sp1_s=24.137 seconds=71.259 proof=/io/work/session/4.proof claim=/io/work/session/4.claim sp1_proof=/io/work/session/4.sp1
+RESULT card_session backend=cuda requests=5 setup_s=14.952 seconds=382.503
